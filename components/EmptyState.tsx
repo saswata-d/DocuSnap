@@ -1,0 +1,67 @@
+import React from "react";
+import { View, StyleSheet } from "react-native";
+import { Feather } from "@expo/vector-icons";
+
+import { ThemedText } from "@/components/ThemedText";
+import { useTheme } from "@/hooks/useTheme";
+import { Spacing } from "@/constants/theme";
+
+interface EmptyStateProps {
+  icon?: keyof typeof Feather.glyphMap;
+  title: string;
+  message: string;
+}
+
+export function EmptyState({
+  icon = "file-text",
+  title,
+  message,
+}: EmptyStateProps) {
+  const { theme } = useTheme();
+
+  return (
+    <View style={styles.container}>
+      <View
+        style={[
+          styles.iconContainer,
+          { backgroundColor: theme.backgroundDefault },
+        ]}
+      >
+        <Feather name={icon} size={48} color={theme.textSecondary} />
+      </View>
+      <ThemedText type="h3" style={styles.title}>
+        {title}
+      </ThemedText>
+      <ThemedText
+        style={[styles.message, { color: theme.textSecondary }]}
+      >
+        {message}
+      </ThemedText>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: Spacing["5xl"],
+    paddingHorizontal: Spacing.xl,
+  },
+  iconContainer: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: Spacing.lg,
+  },
+  title: {
+    textAlign: "center",
+    marginBottom: Spacing.sm,
+  },
+  message: {
+    textAlign: "center",
+    fontSize: 15,
+  },
+});
